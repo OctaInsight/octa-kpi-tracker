@@ -7,8 +7,9 @@
        2. Or paste this whole block into a WordPress page (Divi: a Code module) to keep the site's menu and footer.
 
      The project is taken from the site address (watershield.cloudearthi.com -> "watershield").
-     To set it by hand, write it in data-project below. Colours: change the --okpi-* values to the site's palette. -->
-<div id="octa-kpi" data-project="">
+     To set it by hand, write it in data-project below. data-hero="off" hides the dark title box (for pages whose
+     theme already shows the page title). Colours: change the --okpi-* values to the site's palette. -->
+<div id="octa-kpi" data-project="" data-hero="on">
   <div class="okpi-loading">Loading the project dashboard…</div>
 </div>
 <style>
@@ -74,6 +75,7 @@
   var slug = (root.getAttribute("data-project") || "").trim() ||
              (new URLSearchParams(location.search).get("project") || "").trim() ||
              location.hostname.split(".")[0];
+  var showHero = (root.getAttribute("data-hero") || "on") !== "off";
   var data = null, onlyAttention = false;
 
   function esc(s) {
@@ -139,7 +141,7 @@
     if (p.status === "project" && p.start_date) sub.push("Started " + date(p.start_date));
     if (m) sub.push("month " + m + (p.duration_months ? " of " + p.duration_months : ""));
     if (p.coordinator) sub.push("Coordinator: " + esc(p.coordinator));
-    html += "<div class='okpi-hero'><h1>" + esc(p.acronym ? p.acronym + " – " : "") + esc(p.name) +
+    if (showHero) html += "<div class='okpi-hero'><h1>" + esc(p.acronym ? p.acronym + " – " : "") + esc(p.name) +
             "</h1><p>Progress of our deliverables, milestones and key performance indicators" +
             (sub.length ? " · " + sub.join(" · ") : "") + "</p>" +
             (m && p.duration_months ? "<div class='okpi-time' title='Time elapsed'><div style='width:" +
@@ -174,6 +176,11 @@
     headers: {"apikey": PUBLISHABLE_KEY, "Content-Type": "application/json"},
     body: JSON.stringify({p_slug: slug})
   }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.ok === false) {
+      root.innerHTML = "<div class='okpi-error'><b>The project dashboard is coming soon.</b><br>" +
+        "Deliverables, milestones and key performance indicators will be shown here once they are published.</div>";
+      return;
+    }
     if (!j || !j.ok) throw new Error((j && (j.error || j.message)) || "No data");
     data = j; render();
   }).catch(function (e) {
