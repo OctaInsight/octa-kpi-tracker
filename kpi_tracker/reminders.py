@@ -14,7 +14,7 @@ import html
 
 from . import db, status
 
-APP_URL_DEFAULT = "https://octa-kpi-tracker.streamlit.app/"
+APP_URL_DEFAULT = "https://octakpi.streamlit.app/"
 
 
 def app_url() -> str:
