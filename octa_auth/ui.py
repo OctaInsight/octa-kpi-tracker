@@ -74,10 +74,10 @@ def _same_site(a: str, b: str) -> bool:
 
 
 def suite_link(app: App) -> str:
-    """The Octa suite's address for this app's buttons. If the secrets point portal_url at this app itself (an easy
-    copy-paste slip), the buttons would just reopen this app, so the suite's own address is used instead."""
-    u = portal_url()
-    return SUITE_URL if app.id != "portal" and _same_site(u, app.url) else u
+    """The Octa suite's address for this app's "Octa suite" buttons and links: always the suite itself
+    (https://octa-suite.streamlit.app/). The secrets' portal_url is not used here, because a copied value easily
+    points at the app itself and the buttons would then just reopen this app."""
+    return portal_url() if app.id == "portal" else SUITE_URL
 
 
 def _base_url(app: App) -> str:

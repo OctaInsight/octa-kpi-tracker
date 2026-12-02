@@ -199,3 +199,11 @@ def test_website_page_is_built_from_the_block():
     spec.loader.exec_module(bw)
     assert (root / "website" / "KPI" / "index.html").read_text() == bw.build(), "run python tools/build_website.py"
     assert "service_key" not in bw.build() and "sb_secret" not in bw.build()
+
+
+def test_octa_suite_link_always_opens_the_suite(monkeypatch):
+    from octa_auth import ui as oui, client
+    app = oui.App(id="octa_kpi_tracker", name="KPI Tracker", url="https://octakpi.streamlit.app/")
+    for wrong in ("https://octakpi.streamlit.app/", "octakpi.streamlit.app", "", "https://igneosuite.streamlit.app"):
+        monkeypatch.setattr(client, "setting", lambda name, default=None, w=wrong: w or default)
+        assert oui.suite_link(app) == "https://octa-suite.streamlit.app/"
