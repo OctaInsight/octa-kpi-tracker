@@ -149,7 +149,7 @@ def render_app(user: dict, app) -> None:
     if S.get("kp_goto"):
         S["kp_page"] = S.pop("kp_goto")
     is_admin = db.is_octa_admin(user)
-    pages = ["📁 Projects and proposals", "➕ New project or proposal"] + (["🛡️ Admin"] if is_admin else [])
+    pages = ["📁 Projects and proposals", "➕ New project or proposal"] + (["⚙️ KPI admin"] if is_admin else [])
     with st.sidebar:
         st.markdown("### 🎯 KPI Tracker\n<span style='color:#52514e'>KPIs, deliverables and milestones of "
                     "proposals and projects</span>", unsafe_allow_html=True)
@@ -569,7 +569,8 @@ def _table_html(rows: list[dict], kind: str) -> str:
 
 # ================================================================================================ admin
 def _page_admin(user: dict):
-    st.title("🛡️ Admin")
+    st.title("⚙️ KPI admin")
+    st.caption("Projects, deadline reminders and email for the KPI Tracker. Requests and user access for all Octa apps are under 🛡️ Octa admin in the sidebar.")
     _show_flash()
     projects = _guard(db.list_projects, user) or []
     st.subheader("All projects and proposals")

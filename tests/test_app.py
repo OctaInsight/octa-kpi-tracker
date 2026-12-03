@@ -114,7 +114,7 @@ def test_turn_into_project_and_admin_page(fake):
     assert not at.exception, at.exception
     assert fake.t["KPI_projects"][0]["status"] == "project"
     adm = app("admin")
-    adm.sidebar.radio(key="kp_page").set_value("🛡️ Admin").run()
+    adm.sidebar.radio(key="kp_page").set_value("⚙️ KPI admin").run()
     assert not adm.exception, adm.exception
     adm.button[0].click().run()          # preview reminders
     assert not adm.exception, adm.exception
